@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Pink Space ♡</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 28px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#fff1f6,#f9dfeb,#fcecf3);
+    color: #795267;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: Georgia,serif;
+    color: #bd7295;
+    font-size: 40px;
+}
+
+header p { color: #a77c91; }
+
+#clock {
+    font-size: 24px;
+    color: #bd7295;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,.82);
+    padding: 24px;
+    border-radius: 22px;
+    box-shadow: 0 5px 20px #d9a8bd45;
+}
+
+h2 {
+    color: #bd7295;
+    font-family: Georgia,serif;
+    margin-top: 0;
+}
+
+.timer {
+    text-align: center;
+    font-size: 43px;
+    color: #bd7295;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+button {
+    background: #d78eae;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 15px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+button:hover { background: #bd7295; }
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e8bfd1;
+    border-radius: 12px;
+    margin: 8px 0;
+    background: #fff9fc;
+    color: #795267;
+    font-family: Arial,sans-serif;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 13px 0;
+    overflow-wrap: anywhere;
+}
+
+.task input { accent-color: #cf83a6; }
+
+.task input:checked + span {
+    text-decoration: line-through;
+    opacity: .55;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #ad7b94;
+}
+
+@media(max-width:600px) {
+    body { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My little space ♡</h1>
+    <p>Organize your life, one day at a time.</p>
+    <div id="clock"></div>
+    <div id="date"></div>
+</header>
+
+<main class="grid">
+
+    <section class="card">
+        <h2>⏱️ Study timer</h2>
+        <p>Time to focus on your goals!</p>
+        <div class="timer" id="timer">00:00:00</div>
+        <div style="text-align:center">
+            <button onclick="startTimer()">Start</button>
+            <button onclick="pauseTimer()">Pause</button>
+            <button onclick="resetTimer()">Reset</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🎯 My goals</h2>
+        <p>What do I want to achieve?</p>
+        <div id="goals"></div>
+        <input id="goalInput" type="text" placeholder="Write a new goal...">
+        <button onclick="addGoal()">+ Add goal</button>
+    </section>
+
+    <section class="card">
+        <h2>📚 My to-do list</h2>
+        <p>Things I need to do today.</p>
+        <div id="todos"></div>
+        <input id="todoInput" type="text" placeholder="Add a task...">
+        <button onclick="addTodo()">+ Add task</button>
+    </section>
+
+    <section class="card">
+        <h2>📝 My notes</h2>
+        <p>Write down your thoughts and ideas.</p>
+        <textarea id="notes" placeholder="Write something here..."></textarea>
+        <p style="font-size:12px">Your notes are saved automatically ♡</p>
+    </section>
+
+    <section class="card">
+        <h2>💗 Daily reminder</h2>
+        <p>Small steps every day lead to big dreams.</p>
+        <p>Believe in yourself and keep going ♡</p>
+    </section>
+
+</main>
+
+<footer>made with love ♡</footer>
+
+<script>
+let seconds = 0;
+let interval = null;
+
+function showTimer() {
+    let h = Math.floor(seconds / 3600);
+    let m = Math.floor((seconds % 3600) / 60);
+    let s = seconds % 60;
+
+    document.getElementById("timer").textContent =
+        [h,m,s].map(x => String(x).padStart(2,"0")).join(":");
+}
+
+function startTimer() {
+    if (interval !== null) return;
+    interval = setInterval(() => {
+        seconds++;
+        showTimer();
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(interval);
+    interval = null;
+}
+
+function resetTimer() {
+    pauseTimer();
+    seconds = 0;
+    showTimer();
+}
+
+function updateDate() {
+    const now = new Date();
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("ro-RO");
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("ro-RO", {
+            weekday:"long", day:"numeric", month:"long", year:"numeric"
+        });
+}
+
+setInterval(updateDate,1000);
+updateDate();
+showTimer();
+
+function loadList(key, elementId) {
+    const items = JSON.parse(localStorage.getItem(key) || "[]");
+    const container = document.getElementById(elementId);
+    container.innerHTML = "";
+
+    items.forEach((item,index) => {
+        const label = document.createElement("label");
+        label.className = "task";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = item.done;
+
+        checkbox.addEventListener("change", () => {
+            items[index].done = checkbox.checked;
+            localStorage.setItem(key,JSON.stringify(items));
+        });
+
+        const span = document.createElement("span");
+        span.textContent = item.text;
+
+        const remove = document.createElement("button");
+        remove.textContent = "×";
+        remove.style.marginLeft = "auto";
+        remove.onclick = () => {
+            items.splice(index,1);
+            localStorage.setItem(key,JSON.stringify(items));
+            loadList(key,elementId);
+        };
+
+        label.append(checkbox,span,remove);
+        container.appendChild(label);
+    });
+}
+
+function addItem(key,inputId,elementId) {
+    const input = document.getElementById(inputId);
+    const value = input.value.trim();
+    if (!value) return;
+
+    const items = JSON.parse(localStorage.getItem(key) || "[]");
+    items.push({text:value,done:false});
+    localStorage.setItem(key,JSON.stringify(items));
+    input.value = "";
+    loadList(key,elementId);
+}
+
+function addGoal() {
+    addItem("myGoals","goalInput","goals");
+}
+
+function addTodo() {
+    addItem("myTodos","todoInput","todos");
+}
+
+document.getElementById("notes").value =
+    localStorage.getItem("myNotes") || "";
+
+document.getElementById("notes").addEventListener("input",e => {
+    localStorage.setItem("myNotes",e.target.value);
+});
+
+loadList("myGoals","goals");
+loadList("myTodos","todos");
+</script>
+
+</body>
+</html>
