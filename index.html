@@ -1,291 +1,441 @@
 
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Pink Space ♡</title>
+<title>DAYDREAM ♡</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #e9a9bc;
+  --dark: #704b5a;
+  --muted: #a98b97;
+  --white: #fffafc;
+  --card: rgba(255,255,255,.82);
+  --line: #f3dce5;
+}
+
 * { box-sizing: border-box; }
 
 body {
-    margin: 0;
-    padding: 28px;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#fff1f6,#f9dfeb,#fcecf3);
-    color: #795267;
+  margin: 0;
+  padding: 35px 18px;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#fff1f5,#fce4ec,#f9edf4);
+  color: var(--dark);
+  font-family: 'DM Sans',sans-serif;
 }
 
-header {
-    text-align: center;
-    margin-bottom: 30px;
+.container { max-width: 1050px; margin: auto; }
+
+header { text-align: center; margin-bottom: 30px; }
+
+.logo {
+  font-family: 'Playfair Display',serif;
+  font-size: 48px;
+  letter-spacing: 8px;
+  margin: 0;
 }
 
-h1 {
-    font-family: Georgia,serif;
-    color: #bd7295;
-    font-size: 40px;
+.subtitle { color: var(--muted); font-size: 13px; letter-spacing: 2px; }
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
 }
 
-header p { color: #a77c91; }
-
-#clock {
-    font-size: 24px;
-    color: #bd7295;
-    font-weight: bold;
-    margin-top: 15px;
+nav button {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--dark);
+  border-radius: 30px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font: inherit;
 }
+
+nav button:hover, nav button.active {
+  background: var(--pink);
+  color: white;
+}
+
+.page { display: none; }
+.page.active { display: block; }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
-    gap: 20px;
-    max-width: 1100px;
-    margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
 }
 
 .card {
-    background: rgba(255,255,255,.82);
-    padding: 24px;
-    border-radius: 22px;
-    box-shadow: 0 5px 20px #d9a8bd45;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 23px;
+  box-shadow: 0 8px 25px rgba(170,110,135,.07);
 }
 
-h2 {
-    color: #bd7295;
-    font-family: Georgia,serif;
-    margin-top: 0;
+.card h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 23px;
+  margin: 0 0 14px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 35px 20px;
+  margin-bottom: 18px;
+}
+
+.welcome h2 { font-size: 30px; }
+
+.clock {
+  font-size: 30px;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+
+.small { color: var(--muted); font-size: 13px; }
+
+input, textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 7px 0;
+  font: inherit;
+  color: var(--dark);
+  background: #fffafd;
+  outline: none;
+}
+
+textarea { min-height: 130px; resize: vertical; }
+
+.action {
+  background: var(--pink);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.action:hover { opacity: .85; }
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.item button {
+  border: none;
+  background: transparent;
+  color: #b77c91;
+  cursor: pointer;
+  font-size: 17px;
 }
 
 .timer {
-    text-align: center;
-    font-size: 43px;
-    color: #bd7295;
-    font-weight: bold;
-    margin: 20px 0;
+  font-size: 40px;
+  text-align: center;
+  margin: 15px 0;
+  font-weight: 600;
 }
 
-button {
-    background: #d78eae;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 10px 15px;
-    margin: 4px 2px;
-    cursor: pointer;
+.music-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
 }
 
-button:hover { background: #bd7295; }
-
-input[type="text"], textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #e8bfd1;
-    border-radius: 12px;
-    margin: 8px 0;
-    background: #fff9fc;
-    color: #795267;
-    font-family: Arial,sans-serif;
+.playlist {
+  background: #fff6f9;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
 }
 
-textarea {
-    min-height: 120px;
-    resize: vertical;
+.playlist h3 {
+  font-family: 'Playfair Display',serif;
+  margin: 0 0 7px;
 }
 
-.task {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 13px 0;
-    overflow-wrap: anywhere;
-}
-
-.task input { accent-color: #cf83a6; }
-
-.task input:checked + span {
-    text-decoration: line-through;
-    opacity: .55;
+.playlist a {
+  color: #a65f7b;
+  text-decoration: none;
+  font-size: 13px;
 }
 
 footer {
-    text-align: center;
-    margin-top: 30px;
-    color: #ad7b94;
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 0 10px;
+  font-size: 12px;
 }
 
-@media(max-width:600px) {
-    body { padding: 15px; }
+@media(max-width:650px) {
+  .grid,.music-list { grid-template-columns: 1fr; }
+  .logo { font-size: 37px; }
 }
 </style>
 </head>
-
 <body>
+<div class="container">
 
 <header>
-    <h1>My little space ♡</h1>
-    <p>Organize your life, one day at a time.</p>
-    <div id="clock"></div>
-    <div id="date"></div>
+  <h1 class="logo">DAYDREAM</h1>
+  <p class="subtitle">YOUR LITTLE CORNER OF THE INTERNET ♡</p>
 </header>
 
-<main class="grid">
+<nav>
+  <button class="active" onclick="showPage('home',this)">♡ Home</button>
+  <button onclick="showPage('study',this)">Study</button>
+  <button onclick="showPage('tasks',this)">To-do</button>
+  <button onclick="showPage('notes',this)">Notes</button>
+  <button onclick="showPage('music',this)">♫ Music</button>
+</nav>
 
-    <section class="card">
-        <h2>⏱️ Study timer</h2>
-        <p>Time to focus on your goals!</p>
-        <div class="timer" id="timer">00:00:00</div>
-        <div style="text-align:center">
-            <button onclick="startTimer()">Start</button>
-            <button onclick="pauseTimer()">Pause</button>
-            <button onclick="resetTimer()">Reset</button>
-        </div>
-    </section>
+<section id="home" class="page active">
+  <div class="card welcome">
+    <p class="small">A LITTLE SPACE JUST FOR YOU</p>
+    <h2>Welcome to your daydream ♡</h2>
+    <div class="clock" id="clock">00:00:00</div>
+    <p class="small" id="date"></p>
+    <p>Take a breath. You're exactly where you need to be.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>♡ Your goals</h2>
+      <input id="goalInput" placeholder="Write a little goal...">
+      <button class="action" onclick="addItem('goals','goalInput')">Add goal +</button>
+      <div id="goals"></div>
+    </div>
+    <div class="card">
+      <h2>☁ A little reminder</h2>
+      <p class="small">You don't have to do everything today. One small step is enough.</p>
+    </div>
+  </div>
+</section>
 
-    <section class="card">
-        <h2>🎯 My goals</h2>
-        <p>What do I want to achieve?</p>
-        <div id="goals"></div>
-        <input id="goalInput" type="text" placeholder="Write a new goal...">
-        <button onclick="addGoal()">+ Add goal</button>
-    </section>
+<section id="study" class="page">
+  <div class="card">
+    <h2>♡ Study corner</h2>
+    <p class="small">A little focus time for your dreams.</p>
+    <div class="timer" id="timer">25:00</div>
+    <button class="action" onclick="startTimer()">Start</button>
+    <button class="action" onclick="pauseTimer()">Pause</button>
+    <button class="action" onclick="resetTimer()">Reset</button>
+  </div>
+</section>
 
-    <section class="card">
-        <h2>📚 My to-do list</h2>
-        <p>Things I need to do today.</p>
-        <div id="todos"></div>
-        <input id="todoInput" type="text" placeholder="Add a task...">
-        <button onclick="addTodo()">+ Add task</button>
-    </section>
+<section id="tasks" class="page">
+  <div class="card">
+    <h2>♡ My to-do list</h2>
+    <input id="todoInput" placeholder="What needs to be done?">
+    <button class="action" onclick="addItem('todos','todoInput')">Add task +</button>
+    <div id="todos"></div>
+  </div>
+</section>
 
-    <section class="card">
-        <h2>📝 My notes</h2>
-        <p>Write down your thoughts and ideas.</p>
-        <textarea id="notes" placeholder="Write something here..."></textarea>
-        <p style="font-size:12px">Your notes are saved automatically ♡</p>
-    </section>
+<section id="notes" class="page">
+  <div class="card">
+    <h2>♡ My little notes</h2>
+    <p class="small">Write anything. Your notes stay in this browser.</p>
+    <textarea id="notesArea" placeholder="Dear diary..."></textarea>
+  </div>
+</section>
 
-    <section class="card">
-        <h2>💗 Daily reminder</h2>
-        <p>Small steps every day lead to big dreams.</p>
-        <p>Believe in yourself and keep going ♡</p>
-    </section>
+<section id="music" class="page">
+  <div class="card">
+    <h2>♫ Music corner</h2>
+    <p class="small">Choose a mood and let the music play.</p>
+    <div class="music-list">
+      <div class="playlist">
+        <h3>🌙 Lana Del Rey</h3>
+        <p class="small">dreamy & nostalgic</p>
+        <a href="https://www.youtube.com/results?search_query=Lana+Del+Rey+playlist" target="_blank">Listen on YouTube ↗</a>
+      </div>
+      <div class="playlist">
+        <h3>🖤 Billie Eilish</h3>
+        <p class="small">dark & soft</p>
+        <a href="https://www.youtube.com/results?search_query=Billie+Eilish+playlist" target="_blank">Listen on YouTube ↗</a>
+      </div>
+      <div class="playlist">
+        <h3>☁ Study vibes</h3>
+        <p class="small">calm focus</p>
+        <a href="https://www.youtube.com/results?search_query=lofi+study+music" target="_blank">Listen on YouTube ↗</a>
+      </div>
+      <div class="playlist">
+        <h3>☀ Summer mood</h3>
+        <p class="small">sunny & happy</p>
+        <a href="https://www.youtube.com/results?search_query=summer+playlist" target="_blank">Listen on YouTube ↗</a>
+      </div>
+      <div class="playlist">
+        <h3>🌌 Late night</h3>
+        <p class="small">for quiet evenings</p>
+        <a href="https://www.youtube.com/results?search_query=late+night+playlist" target="_blank">Listen on YouTube ↗</a>
+      </div>
+      <div class="playlist">
+        <h3>🎀 Soft girl</h3>
+        <p class="small">sweet & pretty</p>
+        <a href="https://www.youtube.com/results?search_query=soft+pop+playlist" target="_blank">Listen on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-</main>
-
-<footer>made with love ♡</footer>
+<footer>made with love ♡ DAYDREAM</footer>
+</div>
 
 <script>
-let seconds = 0;
-let interval = null;
+function showPage(page, button) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
 
-function showTimer() {
-    let h = Math.floor(seconds / 3600);
-    let m = Math.floor((seconds % 3600) / 60);
-    let s = seconds % 60;
+  document.getElementById(page).classList.add('active');
 
-    document.getElementById("timer").textContent =
-        [h,m,s].map(x => String(x).padStart(2,"0")).join(":");
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  button.classList.add('active');
 }
 
-function startTimer() {
-    if (interval !== null) return;
-    interval = setInterval(() => {
-        seconds++;
-        showTimer();
-    }, 1000);
-}
+// CLOCK
+function updateClock() {
+  const now = new Date();
 
-function pauseTimer() {
-    clearInterval(interval);
-    interval = null;
-}
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('ro-RO');
 
-function resetTimer() {
-    pauseTimer();
-    seconds = 0;
-    showTimer();
-}
-
-function updateDate() {
-    const now = new Date();
-    document.getElementById("clock").textContent =
-        now.toLocaleTimeString("ro-RO");
-    document.getElementById("date").textContent =
-        now.toLocaleDateString("ro-RO", {
-            weekday:"long", day:"numeric", month:"long", year:"numeric"
-        });
-}
-
-setInterval(updateDate,1000);
-updateDate();
-showTimer();
-
-function loadList(key, elementId) {
-    const items = JSON.parse(localStorage.getItem(key) || "[]");
-    const container = document.getElementById(elementId);
-    container.innerHTML = "";
-
-    items.forEach((item,index) => {
-        const label = document.createElement("label");
-        label.className = "task";
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = item.done;
-
-        checkbox.addEventListener("change", () => {
-            items[index].done = checkbox.checked;
-            localStorage.setItem(key,JSON.stringify(items));
-        });
-
-        const span = document.createElement("span");
-        span.textContent = item.text;
-
-        const remove = document.createElement("button");
-        remove.textContent = "×";
-        remove.style.marginLeft = "auto";
-        remove.onclick = () => {
-            items.splice(index,1);
-            localStorage.setItem(key,JSON.stringify(items));
-            loadList(key,elementId);
-        };
-
-        label.append(checkbox,span,remove);
-        container.appendChild(label);
+  document.getElementById('date').textContent =
+    now.toLocaleDateString('ro-RO', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
     });
 }
 
-function addItem(key,inputId,elementId) {
-    const input = document.getElementById(inputId);
-    const value = input.value.trim();
-    if (!value) return;
+updateClock();
+setInterval(updateClock, 1000);
 
-    const items = JSON.parse(localStorage.getItem(key) || "[]");
-    items.push({text:value,done:false});
-    localStorage.setItem(key,JSON.stringify(items));
-    input.value = "";
-    loadList(key,elementId);
+// GOALS AND TO-DO
+function addItem(type, inputId) {
+  const input = document.getElementById(inputId);
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  const items = JSON.parse(localStorage.getItem(type) || '[]');
+  items.push(value);
+
+  localStorage.setItem(type, JSON.stringify(items));
+
+  input.value = '';
+  renderItems(type);
 }
 
-function addGoal() {
-    addItem("myGoals","goalInput","goals");
+function deleteItem(type, index) {
+  const items = JSON.parse(localStorage.getItem(type) || '[]');
+
+  items.splice(index, 1);
+
+  localStorage.setItem(type, JSON.stringify(items));
+  renderItems(type);
 }
 
-function addTodo() {
-    addItem("myTodos","todoInput","todos");
+function renderItems(type) {
+  const container = document.getElementById(type);
+  const items = JSON.parse(localStorage.getItem(type) || '[]');
+
+  container.innerHTML = '';
+
+  items.forEach((item, index) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const text = document.createElement('span');
+    text.textContent = item;
+
+    const remove = document.createElement('button');
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Delete item');
+    remove.addEventListener('click', () => deleteItem(type, index));
+
+    row.appendChild(text);
+    row.appendChild(remove);
+    container.appendChild(row);
+  });
 }
 
-document.getElementById("notes").value =
-    localStorage.getItem("myNotes") || "";
+renderItems('goals');
+renderItems('todos');
 
-document.getElementById("notes").addEventListener("input",e => {
-    localStorage.setItem("myNotes",e.target.value);
+// NOTES
+const notesArea = document.getElementById('notesArea');
+
+notesArea.value = localStorage.getItem('myNotes') || '';
+
+notesArea.addEventListener('input', () => {
+  localStorage.setItem('myNotes', notesArea.value);
 });
 
-loadList("myGoals","goals");
-loadList("myTodos","todos");
-</script>
+// STUDY TIMER
+let timeLeft = 25 * 60;
+let timerInterval = null;
 
+function updateTimer() {
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  document.getElementById('timer').textContent =
+    String(minutes).padStart(2, '0') + ':' +
+    String(seconds).padStart(2, '0');
+}
+
+function startTimer() {
+  if (timerInterval !== null) return;
+
+  timerInterval = setInterval(() => {
+    if (timeLeft > 0) {
+      timeLeft--;
+      updateTimer();
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      alert('You did it! Time for a little break ♡');
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function resetTimer() {
+  pauseTimer();
+  timeLeft = 25 * 60;
+  updateTimer();
+}
+
+updateTimer();
+</script>
+</body>
+</html>
+</script>
 </body>
 </html>
