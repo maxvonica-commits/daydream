@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,184 +9,251 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
 :root {
-  --pink: #e9a9bc;
-  --dark: #704b5a;
-  --muted: #a98b97;
-  --white: #fffafc;
-  --card: rgba(255,255,255,.82);
-  --line: #f3dce5;
+  --pink:#e5a5bb;
+  --dark:#704b5a;
+  --muted:#a98b97;
+  --white:#fffafd;
+  --line:#f2dce5;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  padding: 35px 18px;
-  min-height: 100vh;
-  background: linear-gradient(135deg,#fff1f5,#fce4ec,#f9edf4);
-  color: var(--dark);
-  font-family: 'DM Sans',sans-serif;
+  margin:0;
+  padding:35px 18px 65px;
+  min-height:100vh;
+  background:linear-gradient(135deg,#fff1f5,#fce4ec,#f9edf4);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
 }
 
-.container { max-width: 1050px; margin: auto; }
+.container { max-width:1050px; margin:auto; }
 
-header { text-align: center; margin-bottom: 30px; }
+header { text-align:center; margin-bottom:30px; }
 
 .logo {
-  font-family: 'Playfair Display',serif;
-  font-size: 48px;
-  letter-spacing: 8px;
-  margin: 0;
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  letter-spacing:8px;
+  margin:0;
 }
 
-.subtitle { color: var(--muted); font-size: 13px; letter-spacing: 2px; }
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:3px;
+}
 
 nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 25px 0;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:25px 0;
 }
 
 nav button {
-  border: 1px solid var(--line);
-  background: var(--white);
-  color: var(--dark);
-  border-radius: 30px;
-  padding: 10px 18px;
-  cursor: pointer;
-  font: inherit;
+  border:1px solid var(--line);
+  background:var(--white);
+  color:var(--dark);
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
 }
 
-nav button:hover, nav button.active {
-  background: var(--pink);
-  color: white;
+nav button:hover,
+nav button.active {
+  background:var(--pink);
+  color:white;
 }
 
-.page { display: none; }
-.page.active { display: block; }
+.page { display:none; }
+.page.active { display:block; }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
 }
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 23px;
-  box-shadow: 0 8px 25px rgba(170,110,135,.07);
+  background:rgba(255,255,255,.84);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:23px;
+  box-shadow:0 8px 25px rgba(170,110,135,.07);
+  margin-bottom:18px;
 }
 
 .card h2 {
-  font-family: 'Playfair Display',serif;
-  font-size: 23px;
-  margin: 0 0 14px;
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  margin:0 0 14px;
 }
 
 .welcome {
-  text-align: center;
-  padding: 35px 20px;
-  margin-bottom: 18px;
+  text-align:center;
+  padding:35px 20px;
 }
 
-.welcome h2 { font-size: 30px; }
+.welcome h2 { font-size:30px; }
 
 .clock {
-  font-size: 30px;
-  font-weight: 600;
-  margin: 12px 0 4px;
+  font-size:32px;
+  font-weight:600;
+  margin:12px 0 4px;
 }
 
-.small { color: var(--muted); font-size: 13px; }
-
-input, textarea {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
-  margin: 7px 0;
-  font: inherit;
-  color: var(--dark);
-  background: #fffafd;
-  outline: none;
+.small {
+  color:var(--muted);
+  font-size:13px;
 }
 
-textarea { min-height: 130px; resize: vertical; }
+input,textarea {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+  margin:7px 0;
+  font:inherit;
+  color:var(--dark);
+  background:#fffafd;
+  outline:none;
+}
+
+textarea {
+  min-height:140px;
+  resize:vertical;
+}
 
 .action {
-  background: var(--pink);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 11px 17px;
-  cursor: pointer;
-  font: inherit;
+  background:var(--pink);
+  color:white;
+  border:none;
+  border-radius:12px;
+  padding:11px 17px;
+  cursor:pointer;
+  font:inherit;
+  margin:3px;
 }
 
-.action:hover { opacity: .85; }
+.action:hover { opacity:.85; }
 
 .item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-bottom: 1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px;
+  border-bottom:1px solid var(--line);
 }
 
 .item button {
-  border: none;
-  background: transparent;
-  color: #b77c91;
-  cursor: pointer;
-  font-size: 17px;
+  border:none;
+  background:transparent;
+  color:#b77c91;
+  cursor:pointer;
+  font-size:19px;
 }
 
 .timer {
-  font-size: 40px;
-  text-align: center;
-  margin: 15px 0;
-  font-weight: 600;
+  font-size:42px;
+  text-align:center;
+  margin:18px 0;
+  font-weight:600;
 }
 
 .music-list {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 14px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
 }
 
 .playlist {
-  background: #fff6f9;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 18px;
+  background:#fff6f9;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.playlist:hover {
+  transform:translateY(-3px);
+  border-color:var(--pink);
 }
 
 .playlist h3 {
-  font-family: 'Playfair Display',serif;
-  margin: 0 0 7px;
+  font-family:'Playfair Display',serif;
+  margin:0 0 7px;
 }
 
-.playlist a {
-  color: #a65f7b;
-  text-decoration: none;
-  font-size: 13px;
+.playlist.selected {
+  border:2px solid var(--pink);
+  background:#fff0f5;
+}
+
+.player {
+  background:#fff1f6;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+}
+
+.player-title {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+}
+
+.player-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin:15px;
+}
+
+.player-controls button {
+  border:0;
+  background:transparent;
+  color:var(--dark);
+  font-size:25px;
+  cursor:pointer;
+}
+
+.player-controls .play {
+  background:var(--pink);
+  color:white;
+  border-radius:50%;
+  width:52px;
+  height:52px;
 }
 
 footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 30px 0 10px;
-  font-size: 12px;
+  text-align:center;
+  color:var(--muted);
+  padding:25px 0;
+  font-size:12px;
+}
+
+.signature {
+  position:fixed;
+  right:16px;
+  bottom:12px;
+  font-size:11px;
+  color:#a98b97;
+  letter-spacing:1px;
+  background:rgba(255,250,252,.8);
+  padding:7px 11px;
+  border-radius:20px;
+  z-index:20;
 }
 
 @media(max-width:650px) {
-  .grid,.music-list { grid-template-columns: 1fr; }
-  .logo { font-size: 37px; }
+  .grid,.music-list { grid-template-columns:1fr; }
+  .logo { font-size:37px; }
 }
 </style>
 </head>
@@ -214,6 +281,7 @@ footer {
     <p class="small" id="date"></p>
     <p>Take a breath. You're exactly where you need to be.</p>
   </div>
+
   <div class="grid">
     <div class="card">
       <h2>♡ Your goals</h2>
@@ -221,9 +289,10 @@ footer {
       <button class="action" onclick="addItem('goals','goalInput')">Add goal +</button>
       <div id="goals"></div>
     </div>
+
     <div class="card">
       <h2>☁ A little reminder</h2>
-      <p class="small">You don't have to do everything today. One small step is enough.</p>
+      <p class="small">You don't have to do everything today. One small step is enough ♡</p>
     </div>
   </div>
 </section>
@@ -233,9 +302,11 @@ footer {
     <h2>♡ Study corner</h2>
     <p class="small">A little focus time for your dreams.</p>
     <div class="timer" id="timer">25:00</div>
-    <button class="action" onclick="startTimer()">Start</button>
-    <button class="action" onclick="pauseTimer()">Pause</button>
-    <button class="action" onclick="resetTimer()">Reset</button>
+    <div style="text-align:center">
+      <button class="action" onclick="startTimer()">Start</button>
+      <button class="action" onclick="pauseTimer()">Pause</button>
+      <button class="action" onclick="resetTimer()">Reset</button>
+    </div>
   </div>
 </section>
 
@@ -251,7 +322,7 @@ footer {
 <section id="notes" class="page">
   <div class="card">
     <h2>♡ My little notes</h2>
-    <p class="small">Write anything. Your notes stay in this browser.</p>
+    <p class="small">Your notes stay in this browser.</p>
     <textarea id="notesArea" placeholder="Dear diary..."></textarea>
   </div>
 </section>
@@ -259,38 +330,50 @@ footer {
 <section id="music" class="page">
   <div class="card">
     <h2>♫ Music corner</h2>
-    <p class="small">Choose a mood and let the music play.</p>
+    <p class="small">Choose your mood. Find your sound. ♡</p>
+
     <div class="music-list">
-      <div class="playlist">
-        <h3>🌙 Lana Del Rey</h3>
-        <p class="small">dreamy & nostalgic</p>
-        <a href="https://www.youtube.com/results?search_query=Lana+Del+Rey+playlist" target="_blank">Listen on YouTube ↗</a>
+      <div class="playlist" onclick="chooseMood('dreamy',this)">
+        <h3>🌙 Dreamy</h3>
+        <p class="small">Soft & nostalgic</p>
       </div>
-      <div class="playlist">
-        <h3>🖤 Billie Eilish</h3>
-        <p class="small">dark & soft</p>
-        <a href="https://www.youtube.com/results?search_query=Billie+Eilish+playlist" target="_blank">Listen on YouTube ↗</a>
+      <div class="playlist" onclick="chooseMood('dark',this)">
+        <h3>🖤 Dark mood</h3>
+        <p class="small">Mysterious & moody</p>
       </div>
-      <div class="playlist">
-        <h3>☁ Study vibes</h3>
-        <p class="small">calm focus</p>
-        <a href="https://www.youtube.com/results?search_query=lofi+study+music" target="_blank">Listen on YouTube ↗</a>
+      <div class="playlist" onclick="chooseMood('study',this)">
+        <h3>☁ Study</h3>
+        <p class="small">Calm focus</p>
       </div>
-      <div class="playlist">
-        <h3>☀ Summer mood</h3>
-        <p class="small">sunny & happy</p>
-        <a href="https://www.youtube.com/results?search_query=summer+playlist" target="_blank">Listen on YouTube ↗</a>
+      <div class="playlist" onclick="chooseMood('summer',this)">
+        <h3>☀ Summer</h3>
+        <p class="small">Sunny & happy</p>
       </div>
-      <div class="playlist">
+      <div class="playlist" onclick="chooseMood('night',this)">
         <h3>🌌 Late night</h3>
-        <p class="small">for quiet evenings</p>
-        <a href="https://www.youtube.com/results?search_query=late+night+playlist" target="_blank">Listen on YouTube ↗</a>
+        <p class="small">Chill & atmospheric</p>
       </div>
-      <div class="playlist">
-        <h3>🎀 Soft girl</h3>
-        <p class="small">sweet & pretty</p>
-        <a href="https://www.youtube.com/results?search_query=soft+pop+playlist" target="_blank">Listen on YouTube ↗</a>
+      <div class="playlist" onclick="chooseMood('soft',this)">
+        <h3>🎀 Soft pop</h3>
+        <p class="small">Sweet & relaxing</p>
       </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="player">
+      <p class="small">NOW PLAYING ♡</p>
+      <div class="player-title" id="songTitle">Choose a mood</div>
+      <p class="small" id="songMood">Your music corner</p>
+      <div class="player-controls">
+        <button onclick="previousSong()">⏮</button>
+        <button class="play" id="playButton" onclick="toggleMusic()">▶</button>
+        <button onclick="nextSong()">⏭</button>
+      </div>
+      <label class="small" for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="1" step="0.05" value="0.7" oninput="changeVolume(this.value)">
+      <audio id="audio" preload="none"></audio>
+      <p class="small" id="musicStatus">Choose a category to begin.</p>
     </div>
   </div>
 </section>
@@ -298,7 +381,10 @@ footer {
 <footer>made with love ♡ DAYDREAM</footer>
 </div>
 
+<div class="signature">made by eli vonica ♡</div>
+
 <script>
+// PAGE NAVIGATION
 function showPage(page, button) {
   document.querySelectorAll('.page').forEach(p => {
     p.classList.remove('active');
@@ -343,7 +429,6 @@ function addItem(type, inputId) {
   items.push(value);
 
   localStorage.setItem(type, JSON.stringify(items));
-
   input.value = '';
   renderItems(type);
 }
@@ -434,21 +519,156 @@ function resetTimer() {
 
 updateTimer();
 </script>
-</body>
-</html>
-</script>
-</body>
-<div style="
-  position: fixed;
-  bottom: 12px;
-  right: 16px;
-  font-size: 11px;
-  color: #a98b97;
-  letter-spacing: 1px;
-  opacity: 0.85;
-  z-index: 10;
-">
-  made by eli vonica ♡
-</div>
 
+<script>
+// MUSIC LIBRARY
+const musicLibrary = {
+  dreamy: [
+    {
+      title: 'Ball of Yarn',
+      artist: 'Purrple Cat',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/1/10/Purrple_Cat_-_Ball_of_Yarn.ogg'
+    }
+  ],
+  dark: [
+    {
+      title: 'Quiet Night',
+      artist: 'Purrple Cat',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/b/b1/Purrple_Cat_-_Quiet_Night.ogg'
+    }
+  ],
+  study: [
+    {
+      title: 'Ball of Yarn',
+      artist: 'Purrple Cat',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/1/10/Purrple_Cat_-_Ball_of_Yarn.ogg'
+    }
+  ],
+  summer: [
+    {
+      title: 'Beach Resort',
+      artist: 'Purrple Cat',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/c/c6/Purrple_Cat_-_Beach_Resort.ogg'
+    }
+  ],
+  night: [
+    {
+      title: 'Quiet Night',
+      artist: 'Purrple Cat',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/b/b1/Purrple_Cat_-_Quiet_Night.ogg'
+    }
+  ],
+  soft: [
+    {
+      title: 'Look on the Bright Side',
+      artist: 'Purrple Cat',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Purrple_Cat_-_Look_on_the_Bright_Side.ogg'
+    }
+  ]
+};
+
+let currentMood = 'dreamy';
+let currentSong = 0;
+
+const audio = document.getElementById('audio');
+const playButton = document.getElementById('playButton');
+
+function getSongs() {
+  return musicLibrary[currentMood];
+}
+
+function loadSong() {
+  const song = getSongs()[currentSong];
+
+  audio.src = song.src;
+
+  document.getElementById('songTitle').textContent = song.title;
+  document.getElementById('songMood').textContent =
+    song.artist + ' · ' + currentMood;
+
+  document.getElementById('musicStatus').textContent =
+    'Ready to play ♡';
+
+  playButton.textContent = '▶';
+}
+
+function chooseMood(mood, element) {
+  audio.pause();
+
+  currentMood = mood;
+  currentSong = 0;
+
+  document.querySelectorAll('.playlist').forEach(item => {
+    item.classList.remove('selected');
+  });
+
+  element.classList.add('selected');
+
+  loadSong();
+  playMusic();
+}
+
+function playMusic() {
+  audio.play().then(() => {
+    playButton.textContent = 'Ⅱ';
+    document.getElementById('musicStatus').textContent =
+      'Playing now ♡';
+  }).catch(() => {
+    playButton.textContent = '▶';
+    document.getElementById('musicStatus').textContent =
+      'Press Play to start the music.';
+  });
+}
+
+function toggleMusic() {
+  if (!audio.src) {
+    loadSong();
+  }
+
+  if (audio.paused) {
+    playMusic();
+  } else {
+    audio.pause();
+    playButton.textContent = '▶';
+    document.getElementById('musicStatus').textContent =
+      'Paused ♡';
+  }
+}
+
+function nextSong() {
+  const wasPlaying = !audio.paused;
+
+  currentSong = (currentSong + 1) % getSongs().length;
+  loadSong();
+
+  if (wasPlaying) playMusic();
+}
+
+function previousSong() {
+  const wasPlaying = !audio.paused;
+
+  currentSong =
+    (currentSong - 1 + getSongs().length) % getSongs().length;
+
+  loadSong();
+
+  if (wasPlaying) playMusic();
+}
+
+function changeVolume(value) {
+  audio.volume = Number(value);
+}
+
+audio.addEventListener('ended', nextSong);
+
+audio.addEventListener('error', () => {
+  document.getElementById('musicStatus').textContent =
+    'This track could not be loaded. Try again later.';
+});
+
+audio.volume = 0.7;
+loadSong();
+</script>
+
+</body>
 </html>
